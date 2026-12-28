@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-28",
+  "default_preset": "muse-glimmer-1.5-unbound",
+  "menu_order": [
+    "muse-glimmer-1.5-unbound",
+    "nanbeige4.3-33b-heretic",
+    "nemotron-cascade-3-30b-a3b-heretic",
+    "qwen3.8-27b-heretic",
+    "qwensploit-v2-27b"
+  ],
+  "presets": {
+    "muse-glimmer-1.5-unbound": {
+      "vllm_model_id": "nokeepai/Muse-Glimmer-1.5-30B-Unbound",
+      "gguf_repo": "nokeepai/Muse-Glimmer-1.5-30B-Unbound-GGUF",
+      "dflash_file_hi_vram": "dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+      "dflash_hi_vram_min_gib": 58,
+      "served_name": "muse-glimmer-1.5-unbound",
+      "spec_mode": "dflash2",
+      "spec_label": "DFlash-2",
+      "sampling": [1.0, 0.95, 64],
+      "supports_turbo": true,
+      "min_vram_gib": 18,
+      "quants": {
+        "INT4-Q4_K": [
+          "Muse-Glimmer-1.5-30B-Unbound-INT4-Q4_K.gguf",
+          "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+          "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+        ],
+        "Q4_K_M": [
+          "Muse-Glimmer-1.5-30B-Unbound-Q4_K_M.gguf",
+          "dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf",
+          "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+        ],
+        "Q5_K_M": [
+          "Muse-Glimmer-1.5-30B-Unbound-Q5_K_M.gguf",
+          "dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf",
+          "mmproj-Muse-Glimmer-1.5-30B-Unbound-Q8_0.gguf"
+        ],
+        "Q6_K": [
+          "Muse-Glimmer-1.5-30B-Unbound-Q6_K.gguf",
+          "dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf",
+          "mmproj-Muse-Glimmer-1.5-30B-Unbound-Q8_0.gguf"
+        ],
+        "Q8_0": [
+          "Muse-Glimmer-1.5-30B-Unbound-Q8_0.gguf",
+          "dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf",
+          "mmproj-Muse-Glimmer-1.5-30B-Unbound-Q8_0.gguf"
+        ]
+      },
+      "turbo_profile": {
+        "quant": "INT4-Q4_K",
+        "kv": "q8_0"
+      },
+      "profiles": [
+        {"min_vram": 75, "quant": "Q8_0", "ctx": 1048576, "kv": "f16", "extra_args": "", "est": "~49 GB", "note": "满血 1M + Q8_0 + f16 KV + DFlash-Q8"},
+        {"min_vram": 58, "quant": "Q8_0", "ctx": 1048576, "kv": "f16", "extra_args": "", "est": "~49 GB", "note": "64G 实测最优: 满血 1M + Q8_0 + f16 KV + DFlash-Q8"},
+        {"min_vram": 45, "quant": "Q8_0", "ctx": 524288, "kv": "f16", "extra_args": "", "est": "~40 GB", "note": "512K + Q8_0 + f16 KV + DFlash-2"},
+        {"min_vram": 36, "quant": "Q6_K", "ctx": 524288, "kv": "f16", "extra_args": "-ub 1024", "est": "~34 GB", "note": "512K + Q6_K + f16 KV + DFlash-2"},
+        {"min_vram": 28, "quant": "INT4-Q4_K", "ctx": 262144, "kv": "f16", "extra_args": "-ub 512", "est": "~24 GB", "note": "256K + INT4-Q4_K + f16 KV"},
+        {"min_vram": 0, "quant": "INT4-Q4_K", "ctx": 131072, "kv": "q8_0", "extra_args": "-ub 512", "est": "~19 GB", "note": "128K + INT4-Q4_K + q8_0 KV"}
+      ],
+      "auto_kv_rules": [
+        {"turbo": true, "kv": "q8_0"},
+        {"min_vram": 58, "kv": "f16"},
+        {"min_vram": 36, "max_ctx": 524288, "kv": "f16"},
+        {"min_vram": 28, "max_ctx": 262144, "kv": "f16"},
+        {"min_vram": 0, "kv": "q8_0"}
+      ]
+    },
+    "nanbeige4.3-33b-heretic": {
+      "vllm_model_id": "Luni/Nanbeige-4.3-33B-Heretic",
+      "gguf_repo": "Luni/Nanbeige-4.3-33B-Heretic-GGUF",
+      "served_name": "nanbeige4.3-33b-heretic",
+      "spec_mode": "none",
+      "spec_label": "Dense-GQA",
+      "sampling": [0.6, 0.95, 0],
+      "native_ctx": 524288,
+      "supports_turbo": false,
+      "min_vram_gib": 22,
+      "quants": {
+        "IQ4_NL": ["Nanbeige-4.3-33B-Heretic.IQ4_NL.gguf", "", ""],
+        "Q4_K_M": ["Nanbeige-4.3-33B-Heretic.Q4_K_M.gguf", "", ""],
+        "Q5_K_M": ["Nanbeige-4.3-33B-Heretic.Q5_K_M.gguf", "", ""],
+        "Q6_K": ["Nanbeige-4.3-33B-Heretic.Q6_K.gguf", "", ""],
+        "Q8_0": ["Nanbeige-4.3-33B-Heretic.Q8_0.gguf", "", ""]
+      },
+      "profiles": [
+        {"min_vram": 75, "quant": "Q8_0", "ctx": 262144, "kv": "q8_0", "extra_args": "", "est": "~64 GB", "note": "256K + Q8_0 + q8_0 KV (52层 GQA)"},
+        {"min_vram": 58, "quant": "Q6_K", "ctx": 262144, "kv": "q8_0", "extra_args": "", "est": "~55 GB", "note": "64G 实测最优: 256K + Q6_K + q8_0 KV (Agent/终端强)"},
+        {"min_vram": 45, "quant": "Q6_K", "ctx": 131072, "kv": "q8_0", "extra_args": "", "est": "~41 GB", "note": "128K + Q6_K + q8_0 KV"},
+        {"min_vram": 36, "quant": "Q4_K_M", "ctx": 131072, "kv": "q8_0", "extra_args": "-ub 1024", "est": "~34 GB", "note": "128K + Q4_K_M + q8_0 KV"},
+        {"min_vram": 28, "quant": "Q4_K_M", "ctx": 65536, "kv": "q8_0", "extra_args": "-ub 512", "est": "~27 GB", "note": "64K + Q4_K_M + q8_0 KV"},
+        {"min_vram": 0, "quant": "IQ4_NL", "ctx": 32768, "kv": "q8_0", "extra_args": "-ub 512", "est": "~22 GB", "note": "32K + IQ4_NL + q8_0 KV"}
+      ],
+      "auto_kv_rules": [
+        {"min_vram": 75, "max_ctx": 196608, "kv": "f16"},
+        {"min_vram": 58, "max_ctx": 131072, "exclude_quants": ["Q8_0"], "kv": "f16"},
+        {"min_vram": 0, "kv": "q8_0"}
+      ]
+    },
+    "nemotron-cascade-3-30b-a3b-heretic": {
+      "vllm_model_id": "synthetic0x/Nemotron-Labs-Cascade-3-30B-A3B-Heretic",
+      "gguf_repo": "synthetic0x/Nemotron-Labs-Cascade-3-30B-A3B-Heretic-GGUF",
+      "served_name": "nemotron-cascade-3-30b-a3b-heretic",
+      "spec_mode": "none",
+      "spec_label": "MoE/Mamba",
+      "sampling": [1.0, 0.95, 0],
+      "supports_turbo": false,
+      "min_vram_gib": 18,
+      "quants": {
+        "IQ4_NL_L": ["Nemotron-Labs-Cascade-3-30B-A3B-Heretic-IQ4_NL_L.gguf", "", ""],
+        "MXFP4_MOE": ["Nemotron-Labs-Cascade-3-30B-A3B-Heretic-MXFP4_MOE.gguf", "", ""],
+        "Q5_1_L": ["Nemotron-Labs-Cascade-3-30B-A3B-Heretic-Q5_1_L.gguf", "", ""],
+        "Q8_0": ["Nemotron-Labs-Cascade-3-30B-A3B-Heretic-Q8_0.gguf", "", ""]
+      },
+      "profiles": [
+        {"min_vram": 58, "quant": "Q8_0", "ctx": 1048576, "kv": "f16", "extra_args": "", "est": "~42 GB", "note": "64G 实测最优: 满血 1M Mamba-2 + Q8_0 + f16 KV"},
+        {"min_vram": 45, "quant": "Q8_0", "ctx": 1048576, "kv": "f16", "extra_args": "", "est": "~42 GB", "note": "满血 1M Mamba-2 + Q8_0 + f16 KV"},
+        {"min_vram": 36, "quant": "Q5_1_L", "ctx": 1048576, "kv": "f16", "extra_args": "", "est": "~34 GB", "note": "满血 1M Mamba-2 + Q5_1_L + f16 KV"},
+        {"min_vram": 28, "quant": "IQ4_NL_L", "ctx": 1048576, "kv": "f16", "extra_args": "", "est": "~27 GB", "note": "1M Mamba-2 + IQ4_NL_L + f16 KV"},
+        {"min_vram": 0, "quant": "IQ4_NL_L", "ctx": 524288, "kv": "q8_0", "extra_args": "", "est": "~22 GB", "note": "512K Mamba-2 + IQ4_NL_L + q8_0 KV"}
+      ],
+      "auto_kv_rules": [
+        {"min_vram": 28, "kv": "f16"},
+        {"min_vram": 0, "kv": "q8_0"}
+      ]
+    },
+    "qwen3.8-27b-heretic": {
+      "vllm_model_id": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored",
+      "gguf_repo": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "dflash_repo": "z-lab/Qwen3.8-27B-DFlash2-GGUF",
+      "dflash_file_hi_vram": "Qwen3.8-27B-DFlash2-Q8_0.gguf",
+      "dflash_hi_vram_min_gib": 58,
+      "served_name": "qwen3.8-27b-heretic",
+      "spec_mode": "dflash2",
+      "spec_label": "DFlash-2",
+      "sampling": [0.6, 0.95, 20],
+      "native_ctx": 262144,
+      "supports_turbo": false,
+      "min_vram_gib": 18,
+      "quants": {
+        "Q4_K_M": ["RVN-Q4_K_M-multilingual.gguf", "Qwen3.8-27B-DFlash2-Q4_K_M.gguf", "mmproj-Qwen3.8-27B-Q8_0.gguf"],
+        "Q5_K_M": ["RVN-Q5_K_M-multilingual.gguf", "Qwen3.8-27B-DFlash2-Q4_K_M.gguf", "mmproj-Qwen3.8-27B-Q8_0.gguf"],
+        "Q6_K": ["RVN-Q6_K-multilingual.gguf", "Qwen3.8-27B-DFlash2-Q4_K_M.gguf", "mmproj-Qwen3.8-27B-Q8_0.gguf"],
+        "Q8_0": ["RVN-Q8_0-multilingual.gguf", "Qwen3.8-27B-DFlash2-Q4_K_M.gguf", "mmproj-Qwen3.8-27B-Q8_0.gguf"]
+      },
+      "profiles": [
+        {"min_vram": 75, "quant": "Q6_K", "ctx": 524288, "kv": "f16", "extra_args": "", "est": "~58 GB", "note": "512K 2x YaRN + Q6_K + f16 KV + DFlash2-Q8"},
+        {"min_vram": 58, "quant": "Q6_K", "ctx": 524288, "kv": "f16", "extra_args": "", "est": "~58 GB", "note": "64G 实测最优: 512K + Q6_K + f16 KV + DFlash2-Q8"},
+        {"min_vram": 45, "quant": "Q6_K", "ctx": 262144, "kv": "f16", "extra_args": "", "est": "~42 GB", "note": "256K 原生 + Q6_K + f16 KV + DFlash-2"},
+        {"min_vram": 36, "quant": "Q4_K_M", "ctx": 262144, "kv": "f16", "extra_args": "-ub 512", "est": "~36 GB", "note": "256K 原生 + Q4_K_M + f16 KV + DFlash-2"},
+        {"min_vram": 28, "quant": "Q4_K_M", "ctx": 131072, "kv": "f16", "extra_args": "-ub 512", "est": "~28 GB", "note": "128K + Q4_K_M + f16 KV + DFlash-2"},
+        {"min_vram": 0, "quant": "Q4_K_M", "ctx": 65536, "kv": "q8_0", "extra_args": "-ub 512", "est": "~21 GB", "note": "64K + Q4_K_M + q8_0 KV + DFlash-2"}
+      ],
+      "auto_kv_rules": [
+        {"min_vram": 110, "kv": "f16"},
+        {"min_vram": 75, "max_ctx": 524288, "kv": "f16"},
+        {"min_vram": 58, "max_ctx": 524288, "exclude_quants": ["Q8_0"], "kv": "f16"},
+        {"min_vram": 36, "max_ctx": 262144, "kv": "f16"},
+        {"min_vram": 0, "kv": "q8_0"}
+      ]
+    },
+    "qwensploit-v2-27b": {
+      "vllm_model_id": "xtools-at/Qwensploit-V2-27B-CyberSecurity-Qwen3.8",
+      "gguf_repo": "bartowski/xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-GGUF",
+      "served_name": "qwensploit-v2-27b",
+      "spec_mode": "mtp",
+      "spec_label": "MTP",
+      "sampling": [0.6, 0.95, 20],
+      "native_ctx": 262144,
+      "supports_turbo": false,
+      "min_vram_gib": 18,
+      "quants": {
+        "Q4_K_M": ["xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-Q4_K_M.gguf", "", "mmproj-xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-f16.gguf"],
+        "Q5_K_M": ["xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-Q5_K_M.gguf", "", "mmproj-xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-f16.gguf"],
+        "Q6_K": ["xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-Q6_K.gguf", "", "mmproj-xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-f16.gguf"],
+        "Q8_0": ["xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-Q8_0.gguf", "", "mmproj-xtools-at_Qwensploit-V2-27B-CyberSecurity-Qwen3.8-f16.gguf"]
+      },
+      "profiles": [
+        {"min_vram": 75, "quant": "Q8_0", "ctx": 524288, "kv": "f16", "extra_args": "", "est": "~62 GB", "note": "512K + Q8_0 + f16 KV + MTP"},
+        {"min_vram": 58, "quant": "Q8_0", "ctx": 262144, "kv": "f16", "extra_args": "", "est": "~45 GB", "note": "64G 实测最优: 原生 256K + Q8_0 + f16 KV + MTP"},
+        {"min_vram": 45, "quant": "Q6_K", "ctx": 262144, "kv": "f16", "extra_args": "", "est": "~40 GB", "note": "原生 256K + Q6_K + f16 KV + MTP"},
+        {"min_vram": 36, "quant": "Q4_K_M", "ctx": 262144, "kv": "f16", "extra_args": "-ub 512", "est": "~35 GB", "note": "原生 256K + Q4_K_M + f16 KV + MTP"},
+        {"min_vram": 28, "quant": "Q4_K_M", "ctx": 131072, "kv": "f16", "extra_args": "-ub 512", "est": "~28 GB", "note": "128K + Q4_K_M + f16 KV + MTP"},
+        {"min_vram": 0, "quant": "Q4_K_M", "ctx": 65536, "kv": "q8_0", "extra_args": "-ub 512", "est": "~21 GB", "note": "64K + Q4_K_M + q8_0 KV + MTP"}
+      ],
+      "auto_kv_rules": [
+        {"min_vram": 110, "kv": "f16"},
+        {"min_vram": 75, "max_ctx": 524288, "kv": "f16"},
+        {"min_vram": 58, "max_ctx": 524288, "exclude_quants": ["Q8_0"], "kv": "f16"},
+        {"min_vram": 36, "max_ctx": 262144, "kv": "f16"},
+        {"min_vram": 0, "kv": "q8_0"}
+      ]
+    }
+  }
+}
